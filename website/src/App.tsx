@@ -2,7 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
 import { X, MessageCircle, Mail, ArrowUp } from 'lucide-react';
 import { COLLECTIONS, PRODUCTS, Product, CollectionSlug, STORE_INFO } from './data/catalog';
-import { updateHomeSeo, updateCollectionSeo, updateProductSeo } from './utils/seo';
+import {
+  updateHomeSeo,
+  updateCollectionSeo,
+  updateProductSeo,
+  updateStaticPageSeo,
+} from './utils/seo';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { BrandIntro } from './components/BrandIntro';
@@ -15,6 +20,8 @@ import { LuxuryExperienceChrome } from './components/LuxuryExperienceChrome';
 import { GallerySocialNewsletterFooter } from './components/GallerySocialNewsletterFooter';
 import { CollectionView } from './components/CollectionView';
 import { ProductDetailView } from './components/ProductDetailView';
+import { OurStoryPage } from './components/OurStoryPage';
+import { ContactPage } from './components/ContactPage';
 import { SearchModal } from './components/SearchModal';
 import { WishlistDrawer } from './components/WishlistDrawer';
 import { CartDrawer, CartItem } from './components/CartDrawer';
@@ -23,7 +30,9 @@ import { QuickViewModal } from './components/QuickViewModal';
 type RouteState =
   | { view: 'home' }
   | { view: 'collection'; slug: CollectionSlug | 'all' }
-  | { view: 'product'; productId: string };
+  | { view: 'product'; productId: string }
+  | { view: 'story' }
+  | { view: 'contact' };
 
 const STORAGE_KEYS = {
   cart: 'mandodari_cart_v1',
@@ -41,6 +50,8 @@ function parseRouteFromLocation(): RouteState {
   if (!clean) return { view: 'home' };
 
   const parts = clean.split('/');
+  if (parts[0] === 'our-story') return { view: 'story' };
+  if (parts[0] === 'contact') return { view: 'contact' };
   if (parts[0] === 'collections' && parts[1]) {
     const slug = parts[1];
     if (slug === 'all' || COLLECTIONS.some((c) => c.slug === slug)) {
@@ -56,6 +67,8 @@ function parseRouteFromLocation(): RouteState {
 
 function buildUrlForRoute(route: RouteState): string {
   const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  if (route.view === 'story') return `${base}/our-story`;
+  if (route.view === 'contact') return `${base}/contact`;
   if (route.view === 'collection') return `${base}/collections/${route.slug}`;
   if (route.view === 'product') {
     const prod = PRODUCTS.find((p) => p.id === route.productId);
@@ -84,6 +97,18 @@ export function App() {
     } else if (route.view === 'product') {
       const prod = PRODUCTS.find((p) => p.id === route.productId);
       if (prod) updateProductSeo(prod);
+    } else if (route.view === 'story') {
+      updateStaticPageSeo(
+        'Our Story | Mandodari Ceylon',
+        STORE_INFO.originStatement,
+        'Our Story'
+      );
+    } else if (route.view === 'contact') {
+      updateStaticPageSeo(
+        'Contact Us | Mandodari Ceylon',
+        `Contact Mandodari Ceylon (Pvt) Ltd in Peliyagoda, Sri Lanka at ${STORE_INFO.phoneDisplay} or ${STORE_INFO.email}.`,
+        'Contact'
+      );
     }
   }, [route]);
 
@@ -176,21 +201,20 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navigateStory = () => {
+    pushRoute({ view: 'story' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateContact = () => {
+    pushRoute({ view: 'contact' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const navigateProduct = (product: Product) => {
     pushRoute({ view: 'product', productId: product.id });
     setRecentIds((prev) => [product.id, ...prev.filter((id) => id !== product.id)].slice(0, 6));
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const scrollToHomeSection = (sectionId: string) => {
-    if (route.view !== 'home') {
-      pushRoute({ view: 'home' });
-      window.setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-      }, 140);
-    } else {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   const handleAddToCart = (product: Product, quantity = 1) => {
@@ -285,7 +309,8 @@ export function App() {
         wishlistCount={wishlistIds.length}
         onNavigateHome={navigateHome}
         onSelectCollection={navigateCollection}
-        onScrollToSection={scrollToHomeSection}
+        onNavigateStory={navigateStory}
+        onNavigateContact={navigateContact}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenWishlist={() => setWishlistOpen(true)}
         onOpenCart={() => setCartOpen(true)}
@@ -304,10 +329,10 @@ export function App() {
             >
               <Hero
                 onExploreCollection={() => navigateCollection('all')}
-                onExploreStory={() => scrollToHomeSection('our-story')}
+                onExploreStory={navigateStory}
                 onOpenProduct={navigateProduct}
               />
-              <BrandIntro onExploreStory={() => scrollToHomeSection('our-story')} />
+              <BrandIntro onExploreStory={navigateStory} />
               <CollectionPanels onSelectCollection={(slug) => navigateCollection(slug)} />
               <FeaturedProducts
                 products={PRODUCTS}
@@ -370,6 +395,34 @@ export function App() {
                 onToggleWishlist={handleToggleWishlist}
                 onAddToCart={handleAddToCart}
               />
+            </motion.div>
+          )}
+
+          {route.view === 'story' && (
+            <motion.div
+              key="story"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <OurStoryPage
+                onBackHome={navigateHome}
+                onExploreShop={() => navigateCollection('all')}
+                onOpenContact={navigateContact}
+              />
+            </motion.div>
+          )}
+
+          {route.view === 'contact' && (
+            <motion.div
+              key="contact"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <ContactPage onBackHome={navigateHome} />
             </motion.div>
           )}
         </AnimatePresence>

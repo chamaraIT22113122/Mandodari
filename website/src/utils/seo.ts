@@ -23,6 +23,21 @@ function setJsonLd(id: string, data: Record<string, unknown> | null) {
   if (!existing) document.head.appendChild(script);
 }
 
+export function updateStaticPageSeo(title: string, desc: string, pageName: string) {
+  document.title = title;
+  setMeta('meta[name="description"]', 'name', 'description', desc);
+  setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+  setMeta('meta[property="og:description"]', 'property', 'og:description', desc);
+  setJsonLd('dynamic-page-jsonld', {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: window.location.origin },
+      { '@type': 'ListItem', position: 2, name: pageName, item: window.location.href },
+    ],
+  });
+}
+
 export function updateHomeSeo() {
   const title = 'Mandodari Ceylon | The Essence of Ceylon — Natural Beauty, Spices & Craft';
   const desc = STORE_INFO.originStatement;

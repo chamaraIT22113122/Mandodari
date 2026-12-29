@@ -19,7 +19,8 @@ interface NavbarProps {
   wishlistCount: number;
   onNavigateHome: () => void;
   onSelectCollection: (slug: CollectionSlug | 'all') => void;
-  onScrollToSection: (sectionId: string) => void;
+  onNavigateStory: () => void;
+  onNavigateContact: () => void;
   onOpenSearch: () => void;
   onOpenWishlist: () => void;
   onOpenCart: () => void;
@@ -32,7 +33,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   wishlistCount,
   onNavigateHome,
   onSelectCollection,
-  onScrollToSection,
+  onNavigateStory,
+  onNavigateContact,
   onOpenSearch,
   onOpenWishlist,
   onOpenCart,
@@ -173,13 +175,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {[
-                { label: 'Our Story', id: 'our-story' },
-                { label: 'Contact', id: 'contact-footer' },
+                { label: 'Our Story', action: onNavigateStory },
+                { label: 'Contact', action: onNavigateContact },
               ].map((item) => (
                 <button
                   key={item.label}
                   type="button"
-                  onClick={() => onScrollToSection(item.id)}
+                  onClick={() => {
+                    setMegaOpen(false);
+                    item.action();
+                  }}
                   className={`px-4 py-2 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-colors ${
                     lightMode
                       ? 'text-[#112A22] hover:bg-[#EDE5D6]'
@@ -389,7 +394,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     type="button"
                     onClick={() => {
                       setMobileOpen(false);
-                      onScrollToSection('our-story');
+                      onNavigateStory();
                     }}
                     className="block w-full text-left font-serif text-2xl font-medium text-[#112A22] border-b border-[#DDD3C1] pb-2.5 pt-1"
                   >
@@ -399,7 +404,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     type="button"
                     onClick={() => {
                       setMobileOpen(false);
-                      onScrollToSection('contact-footer');
+                      onNavigateContact();
                     }}
                     className="block w-full text-left font-serif text-2xl font-medium text-[#112A22]"
                   >
