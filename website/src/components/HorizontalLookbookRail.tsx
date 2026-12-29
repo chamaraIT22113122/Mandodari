@@ -108,19 +108,19 @@ export const HorizontalLookbookRail: React.FC<HorizontalLookbookRailProps> = ({
         </div>
       </div>
 
-      {/* Smooth Horizontal Scroller + Scroll-Linked Glide */}
+      {/* Smooth Horizontal Scroller + Touch Snap + Scroll-Linked Glide */}
       <div
         ref={scrollerRef}
-        className="overflow-x-auto px-6 lg:px-12 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="overflow-x-auto snap-x snap-mandatory px-6 lg:px-12 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <motion.div style={{ x: railX }} className="flex gap-6 w-max">
+        <motion.div style={{ x: railX }} className="flex gap-5 sm:gap-6 w-max">
           {LOOKBOOK_FRAMES.map((frame) => (
             <button
               key={frame.chapter}
               type="button"
               data-cursor="EXPLORE"
               onClick={() => onSelectCollection(frame.slug)}
-              className="group relative w-[290px] sm:w-[370px] aspect-[4/4.8] rounded-3xl overflow-hidden bg-[#173D30] text-left shrink-0 shadow-editorial"
+              className="snap-start group relative w-[270px] sm:w-[370px] aspect-[4/4.8] rounded-3xl overflow-hidden bg-[#173D30] text-left shrink-0 shadow-editorial"
             >
               <img
                 src={frame.src}

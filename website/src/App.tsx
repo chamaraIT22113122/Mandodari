@@ -293,7 +293,7 @@ export function App() {
       : null;
 
   return (
-    <div className="min-h-screen bg-ivory text-charcoal flex flex-col">
+    <div className="min-h-screen bg-ivory text-charcoal flex flex-col overflow-x-clip">
       {/* Luxury Opening Brand Curtain & Desktop Editorial Cursor */}
       <LuxuryExperienceChrome />
 

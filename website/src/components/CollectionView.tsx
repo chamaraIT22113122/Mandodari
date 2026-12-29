@@ -81,8 +81,8 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
 
       {/* Filter & Sort Bar */}
       <div className="border-b border-ivory-border bg-ivory-light">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-12 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-center gap-x-5 gap-y-2 overflow-x-auto whitespace-nowrap pb-1 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               type="button"
               onClick={() => onSelectCollection('all')}

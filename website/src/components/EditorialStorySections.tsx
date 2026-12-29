@@ -155,8 +155,8 @@ export const EditorialStorySections: React.FC<EditorialStorySectionsProps> = ({
               </h2>
             </div>
 
-            {/* Animated layoutId Mode Switcher */}
-            <div className="inline-flex flex-wrap gap-2 p-1.5 rounded-full bg-[#EDE5D6] border border-[#DDD3C1]">
+            {/* Animated layoutId Mode Switcher (Stacks cleanly on mobile) */}
+            <div className="grid grid-cols-1 sm:inline-flex gap-1.5 sm:gap-2 p-1.5 rounded-2xl sm:rounded-full bg-[#EDE5D6] border border-[#DDD3C1] w-full sm:w-auto">
               {RITUAL_MODES.map((mode) => {
                 const isActive = mode.id === activeMode.id;
                 return (
@@ -164,7 +164,7 @@ export const EditorialStorySections: React.FC<EditorialStorySectionsProps> = ({
                     key={mode.id}
                     type="button"
                     onClick={() => setActiveModeId(mode.id)}
-                    className={`relative px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-colors ${
+                    className={`relative px-4 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-colors text-center ${
                       isActive ? 'text-white' : 'text-[#112A22] hover:text-[#173D30]'
                     }`}
                   >
@@ -172,7 +172,7 @@ export const EditorialStorySections: React.FC<EditorialStorySectionsProps> = ({
                       <motion.span
                         layoutId="ritualStagePill"
                         transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-[#173D30]"
+                        className="absolute inset-0 rounded-xl sm:rounded-full bg-[#173D30]"
                       />
                     )}
                     <span className="relative z-10">{mode.tabLabel}</span>

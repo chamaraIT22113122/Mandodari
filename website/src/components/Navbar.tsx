@@ -84,9 +84,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               : 'bg-[#0D261E]/90 backdrop-blur-xl border-white/15 text-[#FFFFFF] shadow-[0_14px_40px_-14px_rgba(0,0,0,0.35)]'
           }`}
         >
-          <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          <div className="px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
             {/* Left: Mobile Trigger + Brand */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileOpen((v) => !v)}
@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="w-9 h-9 object-contain rounded-full bg-white p-0.5 border border-[#C4A46A]/60"
                 />
                 <div className="leading-none">
-                  <span className="block font-serif text-xl sm:text-2xl tracking-[0.06em] font-semibold">
+                  <span className="block font-serif text-lg sm:text-2xl tracking-[0.05em] sm:tracking-[0.06em] font-semibold">
                     MANDODARI
                   </span>
                   <span
@@ -197,7 +197,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Right: Utility Actions */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1 sm:gap-3 shrink-0">
               <button
                 type="button"
                 onClick={onOpenSearch}
@@ -406,9 +406,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setMobileOpen(false);
                       onNavigateContact();
                     }}
-                    className="block w-full text-left font-serif text-2xl font-medium text-[#112A22]"
+                    className="block w-full text-left font-serif text-2xl font-medium text-[#112A22] border-b border-[#DDD3C1] pb-2.5"
                   >
                     Contact
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onOpenAccount();
+                    }}
+                    className="block w-full text-left text-xs uppercase tracking-[0.2em] font-semibold text-[#8C6C3A] pt-1"
+                  >
+                    Client Concierge &amp; Account
                   </button>
                 </div>
               </motion.div>

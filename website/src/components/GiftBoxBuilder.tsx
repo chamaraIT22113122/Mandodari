@@ -115,7 +115,7 @@ export const GiftBoxBuilder: React.FC<GiftBoxBuilderProps> = ({ onAddMultipleToC
                 <span className="text-xs text-[#4A5952]">Click any item to swap</span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {PRODUCTS.slice(0, 9).map((product) => {
                   const isPicked = selectedIds.includes(product.id);
                   return (

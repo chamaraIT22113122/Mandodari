@@ -148,7 +148,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
       <section
         ref={ref}
         onMouseMove={handleMouseMove}
-        className="relative h-screen min-h-[680px] max-h-[1040px] w-full overflow-hidden bg-[#0D261E] text-white flex flex-col justify-between pt-32"
+        className="relative min-h-[100svh] lg:h-screen lg:max-h-[1040px] w-full overflow-hidden bg-[#0D261E] text-white flex flex-col justify-between pt-28 sm:pt-32"
       >
         {/* Full-Bleed Multi-Chapter Cinematic Backdrop */}
         <motion.div style={{ y: bgY }} className="absolute inset-0">
@@ -240,12 +240,12 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#E6CB96]/35 text-[11px] uppercase tracking-[0.26em] text-[#F3DFAF] font-medium mb-6">
-                  <Sparkles className="w-3.5 h-3.5 text-[#E6CB96]" />
-                  <span>{activeSlide.eyebrow}</span>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#E6CB96]/35 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#F3DFAF] font-medium mb-5 sm:mb-6">
+                  <Sparkles className="w-3.5 h-3.5 text-[#E6CB96] shrink-0" />
+                  <span className="truncate">{activeSlide.eyebrow}</span>
                 </div>
 
-                <h1 className="font-serif text-5xl sm:text-7xl lg:text-[90px] font-medium leading-[0.95] tracking-[0.01em] text-white">
+                <h1 className="font-serif text-[44px] sm:text-7xl lg:text-[90px] font-medium leading-[0.98] tracking-[0.01em] text-white">
                   {activeSlide.headlineTop}
                   <br />
                   <span className="italic text-[#E6CB96] font-normal">
@@ -253,17 +253,17 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
                   </span>
                 </h1>
 
-                <p className="mt-6 text-base sm:text-lg text-[#F4EFE6] max-w-lg leading-[1.7] font-normal">
+                <p className="mt-5 sm:mt-6 text-sm sm:text-lg text-[#F4EFE6] max-w-lg leading-[1.7] font-normal">
                   {activeSlide.description}
                 </p>
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-5">
+            <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-5">
               <MagneticButton
                 type="button"
                 onClick={onExploreCollection}
-                className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#D7BC8A] hover:bg-[#E6CB96] text-[#0D261E] text-xs uppercase tracking-[0.2em] font-bold shadow-[0_14px_35px_-10px_rgba(215,188,138,0.55)] transition-colors"
+                className="group inline-flex items-center justify-center gap-3 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#D7BC8A] hover:bg-[#E6CB96] text-[#0D261E] text-xs uppercase tracking-[0.2em] font-bold shadow-[0_14px_35px_-10px_rgba(215,188,138,0.55)] transition-colors"
               >
                 Explore Collection
                 <ArrowRight
@@ -275,7 +275,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
               <button
                 type="button"
                 onClick={onExploreStory}
-                className="px-7 py-4 rounded-full border border-white/40 hover:border-[#E6CB96] bg-white/10 backdrop-blur-md text-white hover:text-[#E6CB96] text-xs uppercase tracking-[0.2em] font-semibold transition-colors"
+                className="px-7 py-3.5 sm:py-4 rounded-full border border-white/40 hover:border-[#E6CB96] bg-white/10 backdrop-blur-md text-white hover:text-[#E6CB96] text-xs uppercase tracking-[0.2em] font-semibold transition-colors text-center"
               >
                 Our Story
               </button>
@@ -284,8 +284,8 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
         </div>
 
         {/* Bottom Architectural 3-Chapter Scene Dock */}
-        <div className="relative z-20 max-w-[1400px] mx-auto px-6 lg:px-12 pb-7 w-full">
-          <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-5 border-t border-white/20">
+        <div className="relative z-20 max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-12 pb-6 sm:pb-7 pt-8 w-full">
+          <div className="grid grid-cols-3 gap-3 sm:gap-8 pt-4 sm:pt-5 border-t border-white/20">
             {HERO_SLIDES.map((slide, idx) => {
               const isActive = idx === activeSlideIdx;
               return (
@@ -293,7 +293,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
                   key={slide.id}
                   type="button"
                   onClick={() => setActiveSlideIdx(idx)}
-                  className="group text-left relative pt-3"
+                  className="group text-left relative pt-3 min-h-[44px]"
                 >
                   {/* Animated Progress Line */}
                   <div className="absolute top-0 inset-x-0 h-[2px] bg-white/20 overflow-hidden">
@@ -308,16 +308,16 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2.5">
                     <span
-                      className={`text-[11px] font-semibold tracking-[0.2em] transition-colors ${
+                      className={`text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] transition-colors ${
                         isActive ? 'text-[#E6CB96]' : 'text-white/55 group-hover:text-white/85'
                       }`}
                     >
                       {slide.index}
                     </span>
                     <span
-                      className={`text-xs sm:text-sm uppercase tracking-[0.16em] font-medium truncate transition-colors ${
+                      className={`text-[10px] sm:text-sm uppercase tracking-[0.1em] sm:tracking-[0.16em] font-medium truncate transition-colors ${
                         isActive ? 'text-white' : 'text-white/60 group-hover:text-white'
                       }`}
                     >
