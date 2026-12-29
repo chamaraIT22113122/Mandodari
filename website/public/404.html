@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mandodari Ceylon</title>
+    <script>
+      // GitHub Pages SPA redirect: preserves /collections/... and /products/... deep links
+      (function () {
+        var l = window.location;
+        var pathSegmentsToKeep = l.hostname.endsWith('github.io') ? 1 : 0;
+        var redirect =
+          l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname
+            .split('/')
+            .slice(0, 1 + pathSegmentsToKeep)
+            .join('/') +
+          '/?p=' +
+          encodeURIComponent(
+            l.pathname
+              .slice(1)
+              .split('/')
+              .slice(pathSegmentsToKeep)
+              .join('/') +
+              (l.search ? '&' + l.search.slice(1) : '')
+          ) +
+          l.hash;
+        l.replace(redirect);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
