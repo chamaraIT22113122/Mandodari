@@ -1,7 +1,14 @@
 import { assetUrl } from '../utils/assets';
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, MessageCircle, Instagram, ArrowUpRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  ArrowRight,
+  Instagram,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+} from 'lucide-react';
 import { COLLECTIONS, CollectionSlug, STORE_INFO, INSTAGRAM_POSTS } from '../data/catalog';
 
 interface GallerySocialNewsletterFooterProps {
@@ -25,6 +32,24 @@ export const GallerySocialNewsletterFooter: React.FC<GallerySocialNewsletterFoot
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      if (e.key === 'ArrowRight')
+        setLightboxIdx((i) => (i === null ? null : (i + 1) % INSTAGRAM_POSTS.length));
+      if (e.key === 'ArrowLeft')
+        setLightboxIdx((i) =>
+          i === null ? null : (i - 1 + INSTAGRAM_POSTS.length) % INSTAGRAM_POSTS.length
+        );
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxIdx]);
+
+  const activePhoto = lightboxIdx !== null ? INSTAGRAM_POSTS[lightboxIdx] : null;
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,59 +105,37 @@ export const GallerySocialNewsletterFooter: React.FC<GallerySocialNewsletterFoot
         </div>
       </section>
 
-      {/* SECTION 11 — Official @ceylonmandodari Instagram Showcase */}
+      {/* SECTION 11 — Interactive On-Site Brand Journey & Milestones Gallery (No External Links) */}
       <section className="py-24 bg-[#EDE5D6] border-y border-[#DDD3C1]">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.26em] text-[#8C6C3A] font-semibold">
-                <Instagram className="w-4 h-4" />
-                {STORE_INFO.instagramHandle} · Official Feed
+              <p className="text-xs uppercase tracking-[0.28em] text-[#8C6C3A] font-semibold">
+                Moments &amp; Milestones
               </p>
               <h2 className="font-serif text-3xl sm:text-5xl font-medium text-[#112A22] mt-2">
-                FOLLOW THE WORLD OF MANDODARI.
+                Inside the Mandodari Journey
               </h2>
-              <p className="text-sm text-[#3A4741] mt-2 max-w-xl">
-                Real moments from Good Market Sri Lanka, exhibitions, our NIA Awards milestone, and
-                new handmade soap &amp; botanical releases.
+              <p className="text-sm text-[#3A4741] mt-2 max-w-xl leading-relaxed">
+                Explore authentic moments from Good Market Sri Lanka, exhibitions, our NIA Awards
+                recognition, and five years of handmade Sri Lankan craft—click any photograph to
+                view up close.
               </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
-              <a
-                href={STORE_INFO.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#173D30] hover:bg-[#225241] text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
-              >
-                <Instagram className="w-4 h-4 text-[#E6CB96]" />
-                Follow {STORE_INFO.instagramHandle}
-              </a>
-              <a
-                href={`https://wa.me/${STORE_INFO.whatsappNumber}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-[#173D30] text-[#112A22] hover:bg-[#173D30] hover:text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp
-              </a>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
             {INSTAGRAM_POSTS.map((post, idx) => (
-              <motion.a
+              <motion.button
                 key={post.id}
-                href={post.url}
-                target="_blank"
-                rel="noreferrer"
-                initial={{ opacity: 0, y: 16 }}
+                type="button"
+                onClick={() => setLightboxIdx(idx)}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
                 whileHover={{ y: -5 }}
-                className="group relative aspect-square rounded-2xl overflow-hidden bg-[#173D30] shadow-sm hover:shadow-editorial transition-shadow"
+                className="group relative aspect-[4/3.6] rounded-2xl overflow-hidden bg-[#173D30] text-left shadow-sm hover:shadow-editorial transition-shadow"
               >
                 <img
                   src={post.image}
@@ -140,23 +143,104 @@ export const GallerySocialNewsletterFooter: React.FC<GallerySocialNewsletterFoot
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#081A14]/95 via-[#081A14]/35 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
-                <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center group-hover:bg-[#E6CB96] group-hover:text-[#0D261E] transition-colors">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#081A14]/92 via-[#081A14]/30 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+                <span className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Maximize2 className="w-3.5 h-3.5" />
                 </span>
-                <div className="absolute inset-x-0 bottom-0 p-3">
-                  <p className="text-[9px] uppercase tracking-[0.2em] text-[#E6CB96] font-semibold">
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#E6CB96] font-semibold">
                     {post.tag} · {post.date}
                   </p>
-                  <p className="text-[11px] text-white line-clamp-2 mt-0.5 leading-snug">
+                  <p className="text-xs sm:text-sm text-white line-clamp-2 mt-1 leading-snug">
                     {post.caption}
                   </p>
                 </div>
-              </motion.a>
+              </motion.button>
             ))}
           </div>
         </div>
       </section>
+
+      {/* On-Site Gallery Lightbox Modal */}
+      <AnimatePresence>
+        {activePhoto && lightboxIdx !== null && (
+          <div
+            className="fixed inset-0 z-50 bg-[#071712]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            onClick={() => setLightboxIdx(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activePhoto.tag}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.22 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl bg-[#0D261E] border border-[#C4A46A]/40 rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12"
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(null)}
+                aria-label="Close gallery viewer"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#0D261E]/85 border border-white/20 text-white hover:bg-[#E6CB96] hover:text-[#0D261E] flex items-center justify-center transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="md:col-span-7 relative bg-[#071712] aspect-square md:aspect-auto md:min-h-[460px]">
+                <img
+                  src={activePhoto.image}
+                  alt={activePhoto.caption}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between text-white">
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.26em] text-[#E6CB96] font-semibold">
+                    {activePhoto.tag} · {activePhoto.date}
+                  </p>
+                  <h3 className="font-serif text-3xl text-white mt-2 leading-tight">
+                    Mandodari Ceylon Journey
+                  </h3>
+                  <p className="mt-4 text-sm text-[#EFE9DD] leading-relaxed">
+                    {activePhoto.caption}
+                  </p>
+                </div>
+
+                <div className="mt-8 pt-5 border-t border-white/15 flex items-center justify-between">
+                  <span className="text-xs text-[#CFC7B8]">
+                    {lightboxIdx + 1} / {INSTAGRAM_POSTS.length}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxIdx(
+                          (lightboxIdx - 1 + INSTAGRAM_POSTS.length) % INSTAGRAM_POSTS.length
+                        )
+                      }
+                      aria-label="Previous photo"
+                      className="w-10 h-10 rounded-full border border-white/25 hover:border-[#E6CB96] hover:text-[#E6CB96] flex items-center justify-center transition-colors"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIdx((lightboxIdx + 1) % INSTAGRAM_POSTS.length)}
+                      aria-label="Next photo"
+                      className="w-10 h-10 rounded-full bg-[#D7BC8A] text-[#0D261E] hover:bg-[#E6CB96] flex items-center justify-center transition-colors"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* SECTION 12 — Newsletter */}
       <section className="py-24 bg-[#F6F1E7] text-center">
