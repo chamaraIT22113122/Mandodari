@@ -15,7 +15,6 @@ import { CollectionPanels } from './components/CollectionPanels';
 import { FeaturedProducts } from './components/FeaturedProducts';
 import { EditorialStorySections } from './components/EditorialStorySections';
 import { GiftBoxBuilder } from './components/GiftBoxBuilder';
-import { HorizontalLookbookRail } from './components/HorizontalLookbookRail';
 import { LuxuryExperienceChrome } from './components/LuxuryExperienceChrome';
 import { GallerySocialNewsletterFooter } from './components/GallerySocialNewsletterFooter';
 import { CollectionView } from './components/CollectionView';
@@ -349,7 +348,6 @@ export function App() {
                 onAddToCart={(p) => handleAddToCart(p, 1)}
               />
               <GiftBoxBuilder onAddMultipleToCart={handleAddMultipleToCart} />
-              <HorizontalLookbookRail onSelectCollection={(slug) => navigateCollection(slug)} />
             </motion.div>
           )}
 

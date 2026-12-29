@@ -1,18 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Compass,
-  Leaf,
-  HandHeart,
-  Sparkles,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  Maximize2,
-} from 'lucide-react';
-import { STORE_INFO, INSTAGRAM_POSTS } from '../data/catalog';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, Compass, Leaf, HandHeart, Sparkles } from 'lucide-react';
+import { STORE_INFO } from '../data/catalog';
 import { assetUrl } from '../utils/assets';
 
 interface OurStoryPageProps {
@@ -53,25 +42,6 @@ export const OurStoryPage: React.FC<OurStoryPageProps> = ({
   onExploreShop,
   onOpenContact,
 }) => {
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (lightboxIdx === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIdx(null);
-      if (e.key === 'ArrowRight')
-        setLightboxIdx((i) => (i === null ? null : (i + 1) % INSTAGRAM_POSTS.length));
-      if (e.key === 'ArrowLeft')
-        setLightboxIdx((i) =>
-          i === null ? null : (i - 1 + INSTAGRAM_POSTS.length) % INSTAGRAM_POSTS.length
-        );
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxIdx]);
-
-  const activePhoto = lightboxIdx !== null ? INSTAGRAM_POSTS[lightboxIdx] : null;
-
   return (
     <div className="pt-[108px] bg-[#F6F1E7] min-h-screen">
       {/* Editorial Hero Header */}
@@ -198,138 +168,34 @@ export const OurStoryPage: React.FC<OurStoryPageProps> = ({
         </div>
       </section>
 
-      {/* Moments & Milestones Gallery */}
-      <section className="py-20 lg:py-28 max-w-[1400px] mx-auto px-6 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
-          <div>
-            <p className="text-xs uppercase tracking-[0.28em] text-[#8C6C3A] font-semibold">
-              Photo Archive
-            </p>
-            <h2 className="font-serif text-4xl font-medium text-[#112A22] mt-2">
-              Moments &amp; Milestones
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={onExploreShop}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#173D30] hover:bg-[#225241] text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
-            >
-              Shop Collection
-              <ArrowRight className="w-4 h-4 text-[#E6CB96]" />
-            </button>
-            <button
-              type="button"
-              onClick={onOpenContact}
-              className="px-6 py-3.5 rounded-full border border-[#173D30] text-[#112A22] hover:bg-[#173D30] hover:text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
-            >
-              Contact Us
-            </button>
-          </div>
+      {/* CTA Footer Strip */}
+      <section className="py-16 max-w-[1400px] mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+          <p className="text-xs uppercase tracking-[0.26em] text-[#8C6C3A] font-semibold">
+            Experience Ceylon
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#112A22] mt-1">
+            Explore Our Collections or Connect With Us
+          </h2>
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
-          {INSTAGRAM_POSTS.map((post, idx) => (
-            <button
-              key={post.id}
-              type="button"
-              onClick={() => setLightboxIdx(idx)}
-              className="group relative aspect-[4/3.6] rounded-2xl overflow-hidden bg-[#173D30] text-left shadow-sm hover:shadow-editorial transition-shadow"
-            >
-              <img
-                src={post.image}
-                alt={post.caption}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081A14]/90 via-[#081A14]/30 to-transparent" />
-              <span className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <Maximize2 className="w-3.5 h-3.5" />
-              </span>
-              <div className="absolute inset-x-0 bottom-0 p-4">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#E6CB96] font-semibold">
-                  {post.tag} · {post.date}
-                </p>
-                <p className="text-xs text-white line-clamp-2 mt-1">{post.caption}</p>
-              </div>
-            </button>
-          ))}
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={onExploreShop}
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#173D30] hover:bg-[#225241] text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
+          >
+            Shop Collection
+            <ArrowRight className="w-4 h-4 text-[#E6CB96]" />
+          </button>
+          <button
+            type="button"
+            onClick={onOpenContact}
+            className="px-6 py-3.5 rounded-full border border-[#173D30] text-[#112A22] hover:bg-[#173D30] hover:text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
+          >
+            Contact Us
+          </button>
         </div>
       </section>
-
-      {/* Lightbox */}
-      <AnimatePresence>
-        {activePhoto && lightboxIdx !== null && (
-          <div
-            className="fixed inset-0 z-50 bg-[#071712]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-            onClick={() => setLightboxIdx(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={activePhoto.tag}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl bg-[#0D261E] border border-[#C4A46A]/40 rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12"
-            >
-              <button
-                type="button"
-                onClick={() => setLightboxIdx(null)}
-                aria-label="Close"
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#0D261E]/85 border border-white/20 text-white hover:bg-[#E6CB96] hover:text-[#0D261E] flex items-center justify-center"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              <div className="md:col-span-7 bg-[#071712] aspect-square md:aspect-auto md:min-h-[440px]">
-                <img
-                  src={activePhoto.image}
-                  alt={activePhoto.caption}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between text-white">
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#E6CB96] font-semibold">
-                    {activePhoto.tag} · {activePhoto.date}
-                  </p>
-                  <p className="mt-4 text-sm text-[#EFE9DD] leading-relaxed">
-                    {activePhoto.caption}
-                  </p>
-                </div>
-                <div className="mt-8 pt-5 border-t border-white/15 flex items-center justify-between">
-                  <span className="text-xs text-[#CFC7B8]">
-                    {lightboxIdx + 1} / {INSTAGRAM_POSTS.length}
-                  </span>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightboxIdx(
-                          (lightboxIdx - 1 + INSTAGRAM_POSTS.length) % INSTAGRAM_POSTS.length
-                        )
-                      }
-                      aria-label="Previous"
-                      className="w-10 h-10 rounded-full border border-white/25 hover:border-[#E6CB96] flex items-center justify-center"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setLightboxIdx((lightboxIdx + 1) % INSTAGRAM_POSTS.length)}
-                      aria-label="Next"
-                      className="w-10 h-10 rounded-full bg-[#D7BC8A] text-[#0D261E] flex items-center justify-center"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </div>
   );
 };

@@ -16,15 +16,6 @@ interface GallerySocialNewsletterFooterProps {
   onNavigateHome: () => void;
 }
 
-const GALLERY_PLATES = [
-  { src: assetUrl('/images/journal-ayurvedic-oil-ritual.jpg'), caption: 'Sri Lankan Ayurvedic Spa Sanctuary', span: 'md:col-span-5 h-[320px] lg:h-[400px]' },
-  { src: assetUrl('/images/journal-cinnamon-harvest.jpg'), caption: 'Hand-Peeled True Ceylon Cinnamon', span: 'md:col-span-4 h-[320px] lg:h-[400px]' },
-  { src: assetUrl('/images/editorial-aloe-gel.jpg'), caption: 'Fresh Island Aloe Vera Harvest', span: 'md:col-span-3 h-[320px] lg:h-[400px]' },
-  { src: assetUrl('/images/skincare-gift-set.png'), caption: 'Coastal Island Botanical Rituals', span: 'md:col-span-4 h-[270px] lg:h-[320px]' },
-  { src: assetUrl('/images/lip-balm.png'), caption: 'Small-Batch Botanical Lip Care', span: 'md:col-span-4 h-[270px] lg:h-[320px]', crop: 'scale-[1.38]' },
-  { src: assetUrl('/images/herbal-soap.jpeg'), caption: 'Veniwel & Sandalwood Cold-Process Soap', span: 'md:col-span-4 h-[270px] lg:h-[320px]', crop: 'scale-[1.76]' },
-];
-
 export const GallerySocialNewsletterFooter: React.FC<GallerySocialNewsletterFooterProps> = ({
   onSelectCollection,
   onNavigateHome,
@@ -65,47 +56,7 @@ export const GallerySocialNewsletterFooter: React.FC<GallerySocialNewsletterFoot
 
   return (
     <>
-      {/* SECTION 10 — Lifestyle Editorial Gallery */}
-      <section className="py-24 lg:py-32 bg-[#F6F1E7]">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-          <div className="mb-12">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#8C6C3A] font-semibold">
-              Visual Journal
-            </p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-medium text-[#112A22] mt-2">
-              The World of Mandodari Ceylon
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            {GALLERY_PLATES.map((plate, idx) => (
-              <motion.figure
-                key={plate.caption}
-                initial={{ opacity: 0, y: 24, clipPath: 'inset(10% 0% 0% 0%)' }}
-                whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)' }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.7, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -6 }}
-                className={`${plate.span} group relative rounded-2xl bg-[#EDE5D6] overflow-hidden shadow-sm hover:shadow-editorial transition-shadow duration-500`}
-              >
-                <img
-                  src={plate.src}
-                  alt={plate.caption}
-                  loading="lazy"
-                  className={`w-full h-full object-cover transition-transform duration-1000 ease-out ${
-                    plate.crop ? `${plate.crop} group-hover:scale-[1.48]` : 'group-hover:scale-[1.06]'
-                  }`}
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#081A14]/90 via-[#081A14]/45 to-transparent text-xs uppercase tracking-[0.18em] text-white font-medium">
-                  {plate.caption}
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 11 — Interactive On-Site Brand Journey & Milestones Gallery (No External Links) */}
+      {/* SECTION 10 — Interactive On-Site Brand Journey & Milestones Gallery (Single Unified Gallery) */}
       <section className="py-24 bg-[#EDE5D6] border-y border-[#DDD3C1]">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -317,7 +268,7 @@ export const GallerySocialNewsletterFooter: React.FC<GallerySocialNewsletterFoot
                 </div>
               </button>
               <p className="mt-6 text-xs sm:text-sm text-[#E5DFD3] leading-[1.8] max-w-xs">
-                {STORE_INFO.originStatement}
+                Naturally inspired, handmade with love in Peliyagoda, Sri Lanka.
               </p>
             </div>
 

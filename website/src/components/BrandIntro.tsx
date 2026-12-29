@@ -2,7 +2,6 @@ import { assetUrl } from '../utils/assets';
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { STORE_INFO } from '../data/catalog';
 import { TiltCard3D } from './MotionPrimitives';
 
 interface BrandIntroProps {
@@ -42,7 +41,8 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onExploreStory }) => {
               <span className="italic font-normal text-[#173D30]">Inspired by Ceylon.</span>
             </h2>
             <p className="mt-7 text-sm sm:text-base text-[#3A4741] leading-[1.85]">
-              {STORE_INFO.originStatement}
+              Small-batch natural skincare, authentic Ceylon spices, and hand-woven cane craft—made
+              without harsh chemicals in Peliyagoda, Sri Lanka.
             </p>
             <button
               type="button"
