@@ -513,7 +513,6 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
     image: assetUrl('/images/studio/studio-soap-charcoal.jpg'),
-    secondaryImage: assetUrl('/images/ig/soap-charcoal.jpg'),
     shortDescription:
       'Deep cleanse naturally — draws out dirt, excess oil, and impurities for fresh, clear skin.',
     fullDescription:
@@ -537,7 +536,6 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
     image: assetUrl('/images/studio/studio-soap-ubtan.jpg'),
-    secondaryImage: assetUrl('/images/ig/soap-ubtan.jpg'),
     shortDescription:
       'Enriched with 7 natural herbal ingredients to gently cleanse, exfoliate, and refresh your skin.',
     fullDescription:
@@ -558,7 +556,6 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
     image: assetUrl('/images/studio/studio-soap-moringa.jpg'),
-    secondaryImage: assetUrl('/images/ig/soap-moringa.jpg'),
     shortDescription:
       'Enriched with Sri Lankan Moringa and Kohomba (Neem) to gently cleanse and refresh skin.',
     fullDescription:
@@ -579,7 +576,6 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
     image: assetUrl('/images/ig/ig-new-soap-collection.jpg'),
-    secondaryImage: assetUrl('/images/ig/soap-beetroot.jpg'),
     shortDescription:
       'A natural touch of beauty — gently cleanses your skin, leaving it feeling fresh and soft.',
     fullDescription:
@@ -620,7 +616,6 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
     image: assetUrl('/images/journal-cinnamon-harvest.jpg'),
-    secondaryImage: assetUrl('/images/ig/soap-cinnamon.jpg'),
     shortDescription:
       'A touch of spice, a touch of nature — warmth of traditional Ceylon cinnamon for refreshed skin.',
     fullDescription:
