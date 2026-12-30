@@ -123,7 +123,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
 
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
-  const [hoveredHotspot, setHoveredHotspot] = useState<string | null>(null);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
 
   useEffect(() => {
@@ -181,53 +180,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
 
         {/* Atmospheric Floating Golden Motes */}
         <FloatingGoldMotes />
-
-        {/* Interactive Floating Botanical Hotspots (Desktop) */}
-        <div className="hidden lg:block absolute inset-0 z-20 pointer-events-none">
-          {activeSlide.hotspots.map((spot) => {
-            const isOpen = hoveredHotspot === spot.title;
-            return (
-              <div
-                key={spot.title}
-                style={{ left: spot.x, top: spot.y }}
-                className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto"
-                onMouseEnter={() => setHoveredHotspot(spot.title)}
-                onMouseLeave={() => setHoveredHotspot(null)}
-              >
-                <button
-                  type="button"
-                  aria-label={spot.title}
-                  onFocus={() => setHoveredHotspot(spot.title)}
-                  onBlur={() => setHoveredHotspot(null)}
-                  className="relative w-8 h-8 flex items-center justify-center group"
-                >
-                  <span className="absolute inset-0 rounded-full bg-[#E6CB96]/35 animate-ping" />
-                  <span className="relative w-3.5 h-3.5 rounded-full bg-[#E6CB96] border-2 border-[#0D261E] shadow-lg group-hover:scale-125 transition-transform" />
-                </button>
-
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 6, scale: 0.95 }}
-                      transition={{ duration: 0.2 }}
-                      className="absolute left-1/2 -translate-x-1/2 bottom-10 w-60 p-3.5 rounded-2xl bg-[#0D261E]/95 backdrop-blur-xl border border-[#E6CB96]/40 shadow-2xl text-left"
-                    >
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#E6CB96] font-semibold">
-                        Botanical Note
-                      </p>
-                      <p className="font-serif text-lg text-white leading-snug mt-0.5">
-                        {spot.title}
-                      </p>
-                      <p className="text-xs text-[#E5DFD3] mt-1 leading-relaxed">{spot.detail}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
 
         {/* Center-Left Editorial Statement */}
         <div className="relative z-10 flex-1 flex items-center max-w-[1400px] mx-auto px-6 lg:px-12 w-full pointer-events-none">

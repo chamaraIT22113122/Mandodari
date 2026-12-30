@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
-import { ArrowUp, MessageCircle } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { COLLECTIONS, PRODUCTS, Product, CollectionSlug, STORE_INFO } from './data/catalog';
 import {
   updateHomeSeo,
@@ -596,9 +596,16 @@ export function App() {
         aria-label="Chat with Mandodari Ceylon on WhatsApp"
         className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group inline-flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-[#173D30] hover:bg-[#1E5240] text-white border border-[#E6CB96]/60 shadow-[0_14px_35px_-8px_rgba(13,38,30,0.6)] transition-all hover:scale-105"
       >
-        <span className="relative flex items-center justify-center">
-          <span className="absolute inline-flex h-full w-full rounded-full bg-[#25D366]/50 animate-ping" />
-          <MessageCircle className="relative w-5 h-5 text-[#25D366]" strokeWidth={2} />
+        <span className="relative flex items-center justify-center w-5 h-5">
+          <span className="absolute inline-flex h-full w-full rounded-full bg-[#25D366]/45 animate-ping" />
+          <svg
+            viewBox="0 0 32 32"
+            fill="currentColor"
+            aria-hidden="true"
+            className="relative w-5 h-5 text-[#25D366]"
+          >
+            <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.353.615 4.65 1.784 6.675L2.667 29.333l6.824-1.789a13.28 13.28 0 0 0 6.513 1.693h.005c7.363 0 13.336-5.973 13.336-13.336 0-3.562-1.387-6.912-3.905-9.431a13.248 13.248 0 0 0-9.436-3.803zm7.757 18.88c-.329.927-1.915 1.773-2.664 1.884-.683.102-1.547.145-2.497-.157-.576-.183-1.315-.427-2.264-.836-3.984-1.72-6.586-5.736-6.785-6.001-.198-.265-1.621-2.156-1.621-4.113 0-1.957 1.026-2.919 1.389-3.317.364-.397.795-.497 1.059-.497.265 0 .53.003.761.014.244.012.571-.093.893.681.331.795 1.125 2.747 1.224 2.946.099.199.165.431.033.696-.132.265-.199.431-.397.662-.199.232-.418.518-.596.696-.199.198-.406.413-.174.811.232.397 1.031 1.701 2.214 2.755 1.521 1.356 2.803 1.777 3.201 1.976.397.199.629.166.861-.099.232-.265.993-1.159 1.258-1.557.265-.397.53-.331.894-.199.364.132 2.317 1.093 2.714 1.292.397.199.662.298.761.464.1.166.1.96-.229 1.887z" />
+          </svg>
         </span>
         <span className="text-xs uppercase tracking-[0.16em] font-semibold">WhatsApp</span>
       </a>
