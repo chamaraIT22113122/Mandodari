@@ -130,8 +130,7 @@ export const COLLECTIONS: CollectionMeta[] = [
     eyebrow: 'Collection 01',
     description:
       'Chemical-free Ayurvedic oils, herbal soaps, botanical scrubs, soothing aloe vera gel, and nourishing lip care crafted in Sri Lanka.',
-    image: assetUrl('/images/skin-therapy-body-oil.png'),
-    imageCropClass: 'scale-[1.36]',
+    image: assetUrl('/images/studio/studio-body-oil.jpg'),
   },
   {
     slug: 'ceylon-spices',
@@ -159,8 +158,7 @@ export const COLLECTIONS: CollectionMeta[] = [
     eyebrow: 'Collection 04',
     description:
       'Sustainably hand-woven cane and natural rattan handbags celebrating timeless Sri Lankan artisanal craftsmanship.',
-    image: assetUrl('/images/cane-handbags.png'),
-    imageCropClass: 'scale-[1.42]',
+    image: assetUrl('/images/studio/studio-cane-handbag.jpg'),
   },
   {
     slug: 'handmade-hats',
@@ -190,9 +188,8 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'LKR 1,800 · 100ml',
     availability: 'Available for Inquiry & Order',
     featured: true,
-    image: assetUrl('/images/skin-therapy-body-oil.png'),
-    secondaryImage: assetUrl('/images/skincare-gift-set.png'),
-    imageCropClass: 'scale-[1.36]',
+    image: assetUrl('/images/studio/studio-body-oil.jpg'),
+    secondaryImage: assetUrl('/images/skin-therapy-body-oil.png'),
     shortDescription:
       'Avocado, Sweet Almond, Olive & Virgin Coconut body massage oil for silky, fast-absorbing hydration.',
     fullDescription:
@@ -283,8 +280,8 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
     featured: true,
-    image: assetUrl('/images/herbal-soap.jpeg'),
-    imageCropClass: 'scale-[1.78]',
+    image: assetUrl('/images/studio/studio-herbal-soap.jpg'),
+    secondaryImage: assetUrl('/images/herbal-soap.jpeg'),
     shortDescription:
       'Chemical-free Ayurvedic soap enriched with Veniwel, Sandalwood, Red Sandalwood, Licorice & Turmeric.',
     fullDescription:
@@ -423,8 +420,8 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'LKR 1,200',
     availability: 'Available for Inquiry & Order',
     featured: false,
-    image: assetUrl('/images/lip-balm.png'),
-    imageCropClass: 'scale-[1.36]',
+    image: assetUrl('/images/studio/studio-lip-balm.jpg'),
+    secondaryImage: assetUrl('/images/lip-balm.png'),
     shortDescription:
       'Natural botanical lip balm crafted to soften, protect, and nourish dry lips daily.',
     fullDescription:
@@ -466,8 +463,8 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
     featured: true,
-    image: assetUrl('/images/cane-handbags.png'),
-    imageCropClass: 'scale-[1.42]',
+    image: assetUrl('/images/studio/studio-cane-handbag.jpg'),
+    secondaryImage: assetUrl('/images/cane-handbags.png'),
     shortDescription:
       'Sustainably hand-woven from natural Sri Lankan rattan and cane for timeless artisanal elegance.',
     fullDescription:
