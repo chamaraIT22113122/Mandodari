@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
-import { X, MessageCircle, Mail, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { COLLECTIONS, PRODUCTS, Product, CollectionSlug, STORE_INFO } from './data/catalog';
 import {
   updateHomeSeo,
@@ -151,7 +151,6 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-  const [accountOpen, setAccountOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -313,7 +312,6 @@ export function App() {
         onOpenSearch={() => setSearchOpen(true)}
         onOpenWishlist={() => setWishlistOpen(true)}
         onOpenCart={() => setCartOpen(true)}
-        onOpenAccount={() => setAccountOpen(true)}
       />
 
       <main className="flex-1">
@@ -472,63 +470,6 @@ export function App() {
         onAddToCart={(p) => handleAddToCart(p, 1)}
         onOpenFullPage={navigateProduct}
       />
-
-      {/* Account & Direct Concierge Modal (Transparent about Guest Mode vs Backend Auth) */}
-      <AnimatePresence>
-        {accountOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest-dark/70 backdrop-blur-sm"
-            onClick={() => setAccountOpen(false)}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Customer Concierge & Account"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md bg-ivory border border-ivory-border p-8 shadow-2xl"
-            >
-              <button
-                type="button"
-                onClick={() => setAccountOpen(false)}
-                aria-label="Close"
-                className="absolute top-4 right-4 text-charcoal-muted hover:text-forest"
-              >
-                <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
-              <p className="text-[10px] uppercase tracking-[0.26em] text-gold-dark">
-                Client Concierge
-              </p>
-              <h3 className="font-serif text-3xl text-forest mt-1">Mandodari Ceylon Account</h3>
-              <p className="text-xs text-charcoal-muted leading-relaxed mt-3 font-light">
-                Your Wishlist ({wishlistIds.length} saved) and Shopping Bag ({cartCount} items) are
-                saved automatically on this device. For order status, wholesale accounts, or direct
-                assistance, connect with our Peliyagoda team:
-              </p>
-              <div className="mt-6 space-y-3">
-                <a
-                  href={`https://wa.me/${STORE_INFO.whatsappNumber}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 bg-forest text-white text-[11px] uppercase tracking-[0.2em] font-medium"
-                >
-                  <MessageCircle className="w-4 h-4 text-gold-light" />
-                  WhatsApp Concierge ({STORE_INFO.phoneDisplay})
-                </a>
-                <a
-                  href={`mailto:${STORE_INFO.email}`}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 border border-forest/35 text-forest text-[10px] uppercase tracking-[0.2em] font-medium"
-                >
-                  <Mail className="w-3.5 h-3.5" />
-                  {STORE_INFO.email}
-                </a>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
 
       {/* Subtle Feedback Toast */}
       {toast && !cartOpen && !wishlistOpen && (

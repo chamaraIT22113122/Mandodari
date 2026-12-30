@@ -5,7 +5,6 @@ import {
   ShoppingBag,
   Search,
   Heart,
-  User,
   Menu,
   X,
   ChevronDown,
@@ -24,7 +23,6 @@ interface NavbarProps {
   onOpenSearch: () => void;
   onOpenWishlist: () => void;
   onOpenCart: () => void;
-  onOpenAccount: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -38,7 +36,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenSearch,
   onOpenWishlist,
   onOpenCart,
-  onOpenAccount,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -207,17 +204,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 <Search className="w-[18px] h-[18px]" strokeWidth={1.75} />
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenAccount}
-                aria-label="Account & Order Inquiries"
-                className={`hidden sm:inline-flex p-2 rounded-full transition-colors ${
-                  lightMode ? 'hover:bg-[#EDE5D6] text-[#112A22]' : 'hover:bg-white/15 text-white'
-                }`}
-              >
-                <User className="w-[18px] h-[18px]" strokeWidth={1.75} />
               </button>
 
               <button
@@ -406,19 +392,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setMobileOpen(false);
                       onNavigateContact();
                     }}
-                    className="block w-full text-left font-serif text-2xl font-medium text-[#112A22] border-b border-[#DDD3C1] pb-2.5"
+                    className="block w-full text-left font-serif text-2xl font-medium text-[#112A22]"
                   >
                     Contact
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      onOpenAccount();
-                    }}
-                    className="block w-full text-left text-xs uppercase tracking-[0.2em] font-semibold text-[#8C6C3A] pt-1"
-                  >
-                    Client Concierge &amp; Account
                   </button>
                 </div>
               </motion.div>
