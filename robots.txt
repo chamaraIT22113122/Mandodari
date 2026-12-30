@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chamaraIT22113122.github.io/Mandodari/sitemap.xml
