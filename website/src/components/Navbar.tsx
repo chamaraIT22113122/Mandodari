@@ -7,8 +7,6 @@ import {
   Heart,
   Menu,
   X,
-  ChevronDown,
-  ArrowUpRight,
 } from 'lucide-react';
 import { COLLECTIONS, CollectionSlug, STORE_INFO } from '../data/catalog';
 
@@ -40,8 +38,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenCart,
 }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
-  const [hoveredCol, setHoveredCol] = useState<CollectionSlug>(COLLECTIONS[0].slug);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -50,14 +46,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const lightMode = isSolidRoute || scrolled || megaOpen || mobileOpen;
-  const activeMegaCol = COLLECTIONS.find((c) => c.slug === hoveredCol) ?? COLLECTIONS[0];
+  const lightMode = isSolidRoute || scrolled || mobileOpen;
 
   return (
-    <header
-      className="fixed top-0 inset-x-0 z-40"
-      onMouseLeave={() => setMegaOpen(false)}
-    >
+    <header className="fixed top-0 inset-x-0 z-40">
       {/* SECTION 01 — High-Contrast Announcement Bar */}
       <div className="bg-[#0D261E] text-[#FAF7F2] text-[10px] sm:text-[11px] tracking-[0.2em] uppercase border-b border-[#C4A46A]/25">
         <div className="max-w-[1440px] mx-auto px-5 lg:px-10 h-8 flex items-center justify-between gap-4">
@@ -133,59 +125,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="hidden lg:flex items-center gap-1">
               {[
                 { label: 'Home', action: onNavigateHome },
-                {
-                  label: 'Shop',
-                  action: () => {
-                    setMegaOpen(false);
-                    onSelectCollection('all');
-                  },
-                },
-              ].map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={item.action}
-                  className={`px-4 py-2 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-colors ${
-                    lightMode
-                      ? 'text-[#112A22] hover:bg-[#EDE5D6]'
-                      : 'text-white hover:bg-white/10'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-
-              <button
-                type="button"
-                onMouseEnter={() => setMegaOpen(true)}
-                onClick={() => setMegaOpen((v) => !v)}
-                aria-expanded={megaOpen}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-colors ${
-                  lightMode
-                    ? 'text-[#112A22] hover:bg-[#EDE5D6]'
-                    : 'text-white hover:bg-white/10'
-                }`}
-              >
-                Collections
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                    megaOpen ? 'rotate-180' : ''
-                  }`}
-                  strokeWidth={1.75}
-                />
-              </button>
-
-              {[
+                { label: 'Shop', action: () => onSelectCollection('all') },
                 { label: 'Our Story', action: onNavigateStory },
                 { label: 'Contact', action: onNavigateContact },
               ].map((item) => (
                 <button
                   key={item.label}
                   type="button"
-                  onClick={() => {
-                    setMegaOpen(false);
-                    item.action();
-                  }}
+                  onClick={item.action}
                   className={`px-4 py-2 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-colors ${
                     lightMode
                       ? 'text-[#112A22] hover:bg-[#EDE5D6]'
@@ -254,86 +201,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </div>
           </div>
-
-          {/* Interactive Editorial Mega-Menu */}
-          <AnimatePresence>
-            {megaOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22 }}
-                className="hidden lg:block bg-[#FAF7F2] text-[#112A22] border-t border-[#DDD3C1] rounded-b-2xl overflow-hidden"
-              >
-                <div className="px-10 py-8 grid grid-cols-12 gap-10 items-center">
-                  <div className="col-span-5 space-y-1">
-                    <p className="text-[11px] uppercase tracking-[0.24em] text-[#8C6C3A] font-semibold mb-3">
-                      Explore by Collection
-                    </p>
-                    {COLLECTIONS.map((col) => {
-                      const active = col.slug === hoveredCol;
-                      return (
-                        <button
-                          key={col.slug}
-                          type="button"
-                          onMouseEnter={() => setHoveredCol(col.slug)}
-                          onClick={() => {
-                            setMegaOpen(false);
-                            onSelectCollection(col.slug);
-                          }}
-                          className={`w-full text-left py-2.5 px-3 rounded-xl flex items-center justify-between transition-colors ${
-                            active
-                              ? 'bg-[#173D30] text-white'
-                              : 'text-[#112A22] hover:bg-[#EDE5D6]'
-                          }`}
-                        >
-                          <span className="font-serif text-2xl font-medium">{col.title}</span>
-                          <ArrowUpRight
-                            className={`w-4 h-4 ${active ? 'text-[#E6CB96]' : 'text-[#8C6C3A]'}`}
-                            strokeWidth={1.75}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="col-span-7 grid grid-cols-12 gap-6 items-center">
-                    <div className="col-span-7 aspect-[16/10] rounded-2xl bg-[#EDE5D6] overflow-hidden">
-                      <img
-                        src={activeMegaCol.image}
-                        alt={activeMegaCol.title}
-                        className={`w-full h-full object-cover transition-all duration-500 ${
-                          activeMegaCol.imageCropClass ?? ''
-                        }`}
-                      />
-                    </div>
-                    <div className="col-span-5">
-                      <p className="text-[11px] uppercase tracking-[0.22em] text-[#8C6C3A] font-semibold">
-                        {activeMegaCol.eyebrow}
-                      </p>
-                      <h3 className="font-serif text-3xl font-medium text-[#112A22] mt-1.5">
-                        {activeMegaCol.title}
-                      </h3>
-                      <p className="text-xs text-[#3D4B45] leading-relaxed mt-3">
-                        {activeMegaCol.description}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMegaOpen(false);
-                          onSelectCollection(activeMegaCol.slug);
-                        }}
-                        className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#173D30] text-white hover:bg-[#225241] text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors"
-                      >
-                        Explore
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#E6CB96]" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
 
           {/* Mobile Drawer */}
           <AnimatePresence>
