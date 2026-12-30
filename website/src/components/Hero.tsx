@@ -156,17 +156,18 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
               key={activeSlide.id}
               src={activeSlide.image}
               alt={activeSlide.chapter}
-              initial={{ opacity: 0, scale: 1.07 }}
+              initial={{ opacity: 0, scale: 1.03 }}
               animate={{ opacity: 1, scale: 1.0 }}
-              exit={{ opacity: 0, scale: 1.02 }}
+              exit={{ opacity: 0, scale: 1.01 }}
               transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-[78%_center] sm:object-[74%_center] lg:object-right"
             />
           </AnimatePresence>
 
-          {/* Editorial Scrim for Crisp Left Typography while Letting Right Scene Shine */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#081913]/85 via-[#081913]/35 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#081913]/75 via-transparent to-[#081913]/30" />
+          {/* Editorial Scrim for Crisp Typography on Mobile & Desktop while Letting Product Scene Shine */}
+          <div className="absolute inset-0 bg-[#081913]/40 lg:bg-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#081913]/85 via-[#081913]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#081913]/80 via-transparent to-[#081913]/30" />
 
           {/* Subtle Interactive Ambient Gold Light Following Cursor */}
           <div
