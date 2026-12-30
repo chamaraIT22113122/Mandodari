@@ -17,40 +17,40 @@ export interface CustomerReview {
 
 export const INITIAL_REVIEWS: CustomerReview[] = [
   {
-    id: 'rev-goodmarket-usa',
-    author: 'International Visitor',
-    location: 'United States · Good Market Sri Lanka',
-    productName: 'Ceylon Spices Tea Mix',
+    id: 'rev-yohan-seth',
+    author: '@yohan.seth',
+    location: 'Verified Instagram Customer · Sri Lanka',
+    productName: 'Skin Therapy Body Oil',
     rating: 5,
     comment:
-      'Stopped by the Mandodari Ceylon stall at Good Market—loved discovering authentic handmade Sri Lankan spices and natural oils crafted with care.',
-    date: 'Dec 2026',
+      'Not an ad. Bought 3 bottles after finishing the first. I absolutely love this oil. From the smell to how I feel post application.',
+    date: '2026',
     status: 'approved',
-    verifiedSource: 'Good Market Sri Lanka',
+    verifiedSource: 'Instagram Highlight',
   },
   {
-    id: 'rev-goodmarket-tw',
-    author: 'Taiwanese Guest',
-    location: 'Taiwan · Good Market Sri Lanka',
-    productName: 'Mandodari Handmade Herbal Soap',
-    rating: 5,
-    comment:
-      'Beautifully handmade natural Ceylon products. The herbal soaps and botanical oils make wonderful gifts to bring back home.',
-    date: 'Dec 2026',
-    status: 'approved',
-    verifiedSource: 'Good Market Sri Lanka',
-  },
-  {
-    id: 'rev-saviyaka',
-    author: 'Exhibition Guest',
-    location: 'Colombo · Saviyaka Abhiman 2026 (BMICH)',
+    id: 'rev-rosemary-repeat',
+    author: 'Verified Repeat Customer',
+    location: 'WhatsApp Review · Sri Lanka',
     productName: 'Rosemary Hair Oil',
     rating: 5,
     comment:
-      'Pure, lightweight herbal oil with a genuine rosemary aroma and zero artificial scent. Proud to support a Sri Lankan women-led brand.',
+      'My 2nd bottle is also almost finished! Lightweight, non-greasy, with a fresh rosemary scent.',
+    date: 'Mar 2026',
+    status: 'approved',
+    verifiedSource: 'WhatsApp Customer Review',
+  },
+  {
+    id: 'rev-global-guests',
+    author: 'International Good Market Guests',
+    location: 'USA, Taiwan, New Zealand & Poland',
+    productName: 'Ceylon Spices Tea Mix & Perfume Oils',
+    rating: 5,
+    comment:
+      'Loved discovering authentic handmade Sri Lankan spices, botanical oils, and alcohol-free roll-on perfumes at Good Market Sri Lanka.',
     date: 'Dec 2026',
     status: 'approved',
-    verifiedSource: 'BMICH Exhibition',
+    verifiedSource: 'Good Market Sri Lanka',
   },
 ];
 

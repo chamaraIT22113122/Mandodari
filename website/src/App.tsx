@@ -44,8 +44,8 @@ const STORAGE_KEYS = {
   cart: 'mandodari_cart_v1',
   wishlist: 'mandodari_wishlist_v1',
   recent: 'mandodari_recent_v1',
-  products: 'mandodari_products_v2',
-  reviews: 'mandodari_reviews_v1',
+  products: 'mandodari_products_v3',
+  reviews: 'mandodari_reviews_v2',
   announcement: 'mandodari_announcement_v1',
 };
 
