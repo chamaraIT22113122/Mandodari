@@ -38,7 +38,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headlineAccent: 'OF CEYLON.',
     description:
       'Discover a world of natural beauty, authentic flavours and timeless craftsmanship, inspired by the heart of Sri Lanka.',
-    image: assetUrl('/images/hero-ceylon-sanctuary.jpg'),
+    image: assetUrl('/images/hero-01-sanctuary.jpg'),
     hotspots: [
       {
         x: '38%',
@@ -69,7 +69,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headlineAccent: 'IN CEYLON.',
     description:
       'Aromatic True Ceylon Cinnamon, green cardamom, cloves, black pepper and sun-dried ginger milled fresh for daily warmth.',
-    image: assetUrl('/images/editorial-ceylon-spices.jpg'),
+    image: assetUrl('/images/hero-02-spices.jpg'),
     hotspots: [
       {
         x: '52%',
@@ -94,7 +94,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headlineAccent: 'PURE NATURE.',
     description:
       'Hand-poured Veniwel & Sandalwood soaps, Kaolin clay herbal scrubs, and cooling island aloe tailored for radiant skin.',
-    image: assetUrl('/images/editorial-herbal-scrub.jpg'),
+    image: assetUrl('/images/hero-03-rituals.jpg'),
     hotspots: [
       {
         x: '54%',
@@ -165,8 +165,8 @@ export const Hero: React.FC<HeroProps> = ({ onExploreCollection, onExploreStory 
           </AnimatePresence>
 
           {/* Editorial Scrim for Crisp Left Typography while Letting Right Scene Shine */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071712]/92 via-[#0A2019]/58 to-[#071712]/20" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071712]/90 via-transparent to-[#071712]/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#081913]/85 via-[#081913]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#081913]/75 via-transparent to-[#081913]/30" />
 
           {/* Subtle Interactive Ambient Gold Light Following Cursor */}
           <div
