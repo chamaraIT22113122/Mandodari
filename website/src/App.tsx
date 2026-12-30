@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, MessageCircle } from 'lucide-react';
 import { COLLECTIONS, PRODUCTS, Product, CollectionSlug, STORE_INFO } from './data/catalog';
 import {
   updateHomeSeo,
@@ -21,6 +21,12 @@ import { CollectionView } from './components/CollectionView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { OurStoryPage } from './components/OurStoryPage';
 import { ContactPage } from './components/ContactPage';
+import {
+  ReviewsAndPressSection,
+  INITIAL_REVIEWS,
+  CustomerReview,
+} from './components/ReviewsAndPressSection';
+import { HiddenAdminPanel } from './components/HiddenAdminPanel';
 import { SearchModal } from './components/SearchModal';
 import { WishlistDrawer } from './components/WishlistDrawer';
 import { CartDrawer, CartItem } from './components/CartDrawer';
@@ -31,12 +37,16 @@ type RouteState =
   | { view: 'collection'; slug: CollectionSlug | 'all' }
   | { view: 'product'; productId: string }
   | { view: 'story' }
-  | { view: 'contact' };
+  | { view: 'contact' }
+  | { view: 'admin' };
 
 const STORAGE_KEYS = {
   cart: 'mandodari_cart_v1',
   wishlist: 'mandodari_wishlist_v1',
   recent: 'mandodari_recent_v1',
+  products: 'mandodari_products_v2',
+  reviews: 'mandodari_reviews_v1',
+  announcement: 'mandodari_announcement_v1',
 };
 
 function parseRouteFromLocation(): RouteState {
@@ -49,6 +59,7 @@ function parseRouteFromLocation(): RouteState {
   if (!clean) return { view: 'home' };
 
   const parts = clean.split('/');
+  if (parts[0] === 'studio-admin') return { view: 'admin' };
   if (parts[0] === 'our-story') return { view: 'story' };
   if (parts[0] === 'contact') return { view: 'contact' };
   if (parts[0] === 'collections' && parts[1]) {
@@ -66,6 +77,7 @@ function parseRouteFromLocation(): RouteState {
 
 function buildUrlForRoute(route: RouteState): string {
   const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  if (route.view === 'admin') return `${base}/studio-admin`;
   if (route.view === 'story') return `${base}/our-story`;
   if (route.view === 'contact') return `${base}/contact`;
   if (route.view === 'collection') return `${base}/collections/${route.slug}`;
@@ -79,6 +91,58 @@ function buildUrlForRoute(route: RouteState): string {
 export function App() {
   const { scrollYProgress } = useScroll();
   const [route, setRoute] = useState<RouteState>(() => parseRouteFromLocation());
+
+  // Dynamic Catalog, Reviews & Announcement (editable in Hidden Admin Panel)
+  const [catalogProducts, setCatalogProducts] = useState<Product[]>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.products);
+      return raw ? JSON.parse(raw) : PRODUCTS;
+    } catch {
+      return PRODUCTS;
+    }
+  });
+
+  const [reviews, setReviews] = useState<CustomerReview[]>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.reviews);
+      return raw ? JSON.parse(raw) : INITIAL_REVIEWS;
+    } catch {
+      return INITIAL_REVIEWS;
+    }
+  });
+
+  const [announcement, setAnnouncement] = useState<string>(() => {
+    try {
+      return localStorage.getItem(STORAGE_KEYS.announcement) || STORE_INFO.announcement;
+    } catch {
+      return STORE_INFO.announcement;
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(catalogProducts));
+  }, [catalogProducts]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(reviews));
+  }, [reviews]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.announcement, announcement);
+  }, [announcement]);
+
+  // Secret keyboard shortcut Ctrl + Shift + M to open Hidden Studio Admin
+  useEffect(() => {
+    const onShortcut = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'm') {
+        e.preventDefault();
+        setRoute({ view: 'admin' });
+        window.history.pushState(null, '', buildUrlForRoute({ view: 'admin' }));
+      }
+    };
+    window.addEventListener('keydown', onShortcut);
+    return () => window.removeEventListener('keydown', onShortcut);
+  }, []);
 
   useEffect(() => {
     const onPopState = () => setRoute(parseRouteFromLocation());
@@ -290,6 +354,35 @@ export function App() {
       ? PRODUCTS.find((p) => p.id === route.productId) ?? PRODUCTS[0]
       : null;
 
+  const handleSubmitReview = (incoming: Omit<CustomerReview, 'id' | 'date' | 'status'>) => {
+    const created: CustomerReview = {
+      ...incoming,
+      id: `rev-${Date.now()}`,
+      date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+      status: 'pending',
+    };
+    setReviews((prev) => [created, ...prev]);
+    showToast('Review submitted for approval');
+  };
+
+  if (route.view === 'admin') {
+    return (
+      <HiddenAdminPanel
+        products={catalogProducts}
+        reviews={reviews}
+        announcement={announcement}
+        onUpdateProducts={setCatalogProducts}
+        onResetProducts={() => {
+          localStorage.removeItem(STORAGE_KEYS.products);
+          setCatalogProducts(PRODUCTS);
+        }}
+        onUpdateReviews={setReviews}
+        onUpdateAnnouncement={setAnnouncement}
+        onExitAdmin={navigateHome}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-ivory text-charcoal flex flex-col overflow-x-clip">
       {/* Luxury Opening Brand Curtain & Desktop Editorial Cursor */}
@@ -303,6 +396,7 @@ export function App() {
 
       <Navbar
         isSolidRoute={route.view !== 'home'}
+        announcementText={announcement}
         cartCount={cartCount}
         wishlistCount={wishlistIds.length}
         onNavigateHome={navigateHome}
@@ -332,7 +426,7 @@ export function App() {
               <BrandIntro onExploreStory={navigateStory} />
               <CollectionPanels onSelectCollection={(slug) => navigateCollection(slug)} />
               <FeaturedProducts
-                products={PRODUCTS}
+                products={catalogProducts}
                 wishlistIds={wishlistIds}
                 onToggleWishlist={handleToggleWishlist}
                 onOpenProduct={navigateProduct}
@@ -346,6 +440,10 @@ export function App() {
                 onAddToCart={(p) => handleAddToCart(p, 1)}
               />
               <GiftBoxBuilder onAddMultipleToCart={handleAddMultipleToCart} />
+              <ReviewsAndPressSection
+                reviews={reviews}
+                onSubmitReview={handleSubmitReview}
+              />
             </motion.div>
           )}
 
@@ -359,7 +457,7 @@ export function App() {
             >
               <CollectionView
                 activeSlug={route.slug}
-                products={PRODUCTS}
+                products={catalogProducts}
                 wishlistIds={wishlistIds}
                 onSelectCollection={navigateCollection}
                 onBackHome={navigateHome}
@@ -483,7 +581,24 @@ export function App() {
         </motion.div>
       )}
 
-      {/* Animated Spring Scroll-to-Top Button */}
+      {/* Floating Bottom-Right WhatsApp Concierge Button */}
+      <a
+        href={`https://wa.me/${STORE_INFO.whatsappNumber}?text=${encodeURIComponent(
+          'Hello Mandodari Ceylon! I would like to inquire about your products.'
+        )}`}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with Mandodari Ceylon on WhatsApp"
+        className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group inline-flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-[#173D30] hover:bg-[#1E5240] text-white border border-[#E6CB96]/60 shadow-[0_14px_35px_-8px_rgba(13,38,30,0.6)] transition-all hover:scale-105"
+      >
+        <span className="relative flex items-center justify-center">
+          <span className="absolute inline-flex h-full w-full rounded-full bg-[#25D366]/50 animate-ping" />
+          <MessageCircle className="relative w-5 h-5 text-[#25D366]" strokeWidth={2} />
+        </span>
+        <span className="text-xs uppercase tracking-[0.16em] font-semibold">WhatsApp</span>
+      </a>
+
+      {/* Animated Spring Scroll-to-Top Button (neatly stacked above WhatsApp button) */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
@@ -495,9 +610,9 @@ export function App() {
             whileTap={{ scale: 0.94 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full bg-[#0D261E] hover:bg-[#173D30] text-[#E6CB96] border border-[#C4A46A]/60 shadow-2xl flex items-center justify-center transition-colors"
+            className="fixed bottom-20 right-5 sm:bottom-24 sm:right-6 z-30 w-11 h-11 rounded-full bg-[#0D261E] hover:bg-[#173D30] text-[#E6CB96] border border-[#C4A46A]/60 shadow-xl flex items-center justify-center transition-colors"
           >
-            <ArrowUp className="w-5 h-5" strokeWidth={1.75} />
+            <ArrowUp className="w-4 h-4" strokeWidth={1.75} />
           </motion.button>
         )}
       </AnimatePresence>

@@ -14,6 +14,7 @@ import { COLLECTIONS, CollectionSlug, STORE_INFO } from '../data/catalog';
 
 interface NavbarProps {
   isSolidRoute: boolean;
+  announcementText?: string;
   cartCount: number;
   wishlistCount: number;
   onNavigateHome: () => void;
@@ -27,6 +28,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({
   isSolidRoute,
+  announcementText,
   cartCount,
   wishlistCount,
   onNavigateHome,
@@ -59,7 +61,9 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* SECTION 01 — High-Contrast Announcement Bar */}
       <div className="bg-[#0D261E] text-[#FAF7F2] text-[10px] sm:text-[11px] tracking-[0.2em] uppercase border-b border-[#C4A46A]/25">
         <div className="max-w-[1440px] mx-auto px-5 lg:px-10 h-8 flex items-center justify-between gap-4">
-          <p className="truncate font-medium text-[#FAF7F2]">{STORE_INFO.announcement}</p>
+          <p className="truncate font-medium text-[#FAF7F2]">
+            {announcementText || STORE_INFO.announcement}
+          </p>
           <a
             href={`https://wa.me/${STORE_INFO.whatsappNumber}`}
             target="_blank"
