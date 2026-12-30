@@ -531,7 +531,12 @@ export function App() {
           <footer id="contact-footer" className="bg-forest text-ivory border-t border-gold/25 py-12">
             <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/75">
               <p>© {new Date().getFullYear()} {STORE_INFO.brandName}</p>
-              <p>{STORE_INFO.address} · {STORE_INFO.phoneDisplay}</p>
+              <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-5">
+                <p>{STORE_INFO.address} · {STORE_INFO.phoneDisplay}</p>
+                <span className="text-[11px] tracking-wide text-ivory/65">
+                  Develop by <span className="text-gold-light font-medium">Eflash</span>
+                </span>
+              </div>
             </div>
           </footer>
         )}

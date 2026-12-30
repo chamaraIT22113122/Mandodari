@@ -389,7 +389,12 @@ export const GallerySocialNewsletterFooter: React.FC<GallerySocialNewsletterFoot
 
           <div className="mt-16 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#CFC7B8]">
             <p>© {new Date().getFullYear()} {STORE_INFO.brandName}</p>
-            <p>Crafted in Sri Lanka · The Essence of Ceylon</p>
+            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-5">
+              <p>Crafted in Sri Lanka · The Essence of Ceylon</p>
+              <span className="text-[11px] tracking-wide text-[#CFC7B8]/75">
+                Develop by <span className="text-[#E6CB96] font-medium">Eflash</span>
+              </span>
+            </div>
           </div>
         </div>
       </footer>
