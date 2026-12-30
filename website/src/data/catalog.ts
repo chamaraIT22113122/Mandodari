@@ -362,7 +362,7 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
     featured: true,
-    image: assetUrl('/images/hero-ceylon-sanctuary.jpg'),
+    image: assetUrl('/images/studio/studio-spice-coffee.jpg'),
     shortDescription:
       'Bold Ceylon Coffee infused with Ceylon Cinnamon, Cardamom, Cloves, Black Pepper & Dried Ginger.',
     fullDescription:
@@ -445,7 +445,7 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'LKR 950',
     availability: 'Available for Inquiry & Order',
     featured: false,
-    image: assetUrl('/images/skincare-gift-set.png'),
+    image: assetUrl('/images/studio/studio-lip-oil.jpg'),
     shortDescription:
       'Lightweight botanical lip oil that cushions lips with natural moisture and a delicate sheen.',
     fullDescription:
@@ -515,8 +515,8 @@ export const PRODUCTS: Product[] = [
     priceLKR: null,
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
-    image: assetUrl('/images/ig/soap-charcoal.jpg'),
-    secondaryImage: assetUrl('/images/ig/ig-new-soap-collection.jpg'),
+    image: assetUrl('/images/studio/studio-soap-charcoal.jpg'),
+    secondaryImage: assetUrl('/images/ig/soap-charcoal.jpg'),
     shortDescription:
       'Deep cleanse naturally — draws out dirt, excess oil, and impurities for fresh, clear skin.',
     fullDescription:
@@ -539,8 +539,8 @@ export const PRODUCTS: Product[] = [
     priceLKR: null,
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
-    image: assetUrl('/images/ig/soap-ubtan.jpg'),
-    secondaryImage: assetUrl('/images/ig/ig-new-soap-collection.jpg'),
+    image: assetUrl('/images/studio/studio-soap-ubtan.jpg'),
+    secondaryImage: assetUrl('/images/ig/soap-ubtan.jpg'),
     shortDescription:
       'Enriched with 7 natural herbal ingredients to gently cleanse, exfoliate, and refresh your skin.',
     fullDescription:
@@ -560,8 +560,8 @@ export const PRODUCTS: Product[] = [
     priceLKR: null,
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
-    image: assetUrl('/images/ig/soap-moringa.jpg'),
-    secondaryImage: assetUrl('/images/ig/ig-new-soap-collection.jpg'),
+    image: assetUrl('/images/studio/studio-soap-moringa.jpg'),
+    secondaryImage: assetUrl('/images/ig/soap-moringa.jpg'),
     shortDescription:
       'Enriched with Sri Lankan Moringa and Kohomba (Neem) to gently cleanse and refresh skin.',
     fullDescription:
@@ -581,8 +581,8 @@ export const PRODUCTS: Product[] = [
     priceLKR: null,
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
-    image: assetUrl('/images/ig/soap-beetroot.jpg'),
-    secondaryImage: assetUrl('/images/ig/ig-new-soap-collection.jpg'),
+    image: assetUrl('/images/ig/ig-new-soap-collection.jpg'),
+    secondaryImage: assetUrl('/images/ig/soap-beetroot.jpg'),
     shortDescription:
       'A natural touch of beauty — gently cleanses your skin, leaving it feeling fresh and soft.',
     fullDescription:
@@ -603,7 +603,6 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
     image: assetUrl('/images/ig/soap-coffee.jpg'),
-    secondaryImage: assetUrl('/images/ig/ig-new-soap-collection.jpg'),
     shortDescription:
       'Wake up your skin — gently exfoliates, cleanses, and leaves skin feeling smooth and refreshed.',
     fullDescription:
@@ -623,8 +622,8 @@ export const PRODUCTS: Product[] = [
     priceLKR: null,
     priceLabel: 'Price upon request',
     availability: 'Available for Inquiry & Order',
-    image: assetUrl('/images/ig/soap-cinnamon.jpg'),
-    secondaryImage: assetUrl('/images/ig/ig-new-soap-collection.jpg'),
+    image: assetUrl('/images/journal-cinnamon-harvest.jpg'),
+    secondaryImage: assetUrl('/images/ig/soap-cinnamon.jpg'),
     shortDescription:
       'A touch of spice, a touch of nature — warmth of traditional Ceylon cinnamon for refreshed skin.',
     fullDescription:
@@ -645,7 +644,8 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'LKR 1,500 · 30ml',
     availability: 'Available for Inquiry & Order',
     featured: true,
-    image: assetUrl('/images/ig/face-oil-rosehip.jpg'),
+    image: assetUrl('/images/studio/studio-face-oil.jpg'),
+    secondaryImage: assetUrl('/images/ig/face-oil-rosehip.jpg'),
     shortDescription:
       'Nourishing 30ml blend of Rosehip, Almond, Virgin Coconut, Apricot & Olive oils for luminous skin.',
     fullDescription:
@@ -666,7 +666,8 @@ export const PRODUCTS: Product[] = [
     priceLabel: 'LKR 900 · 6ml',
     availability: 'Available for Inquiry & Order',
     featured: true,
-    image: assetUrl('/images/ig/perfume-oil-rollon.jpg'),
+    image: assetUrl('/images/studio/studio-perfume-oil.jpg'),
+    secondaryImage: assetUrl('/images/ig/perfume-oil-rollon.jpg'),
     shortDescription:
       'Alcohol-free, long-lasting essential-oil roll-on in 3 signature scents: CALM (Lavender), AMORE (Jasmine), EARTH (Sandalwood).',
     fullDescription:
@@ -686,7 +687,8 @@ export const PRODUCTS: Product[] = [
     priceLKR: 800,
     priceLabel: 'LKR 800 · 100g',
     availability: 'Available for Inquiry & Order',
-    image: assetUrl('/images/ig/ceylon-healing-clay.jpg'),
+    image: assetUrl('/images/studio/studio-healing-clay.jpg'),
+    secondaryImage: assetUrl('/images/ig/ceylon-healing-clay.jpg'),
     shortDescription:
       'Traditional Sri Lankan purifying clay mask with Sandalwood, Welmee (Licorice), and Multhani Mitti.',
     fullDescription:
